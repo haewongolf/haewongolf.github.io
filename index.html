@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- 해원스크린골프 홈페이지 (시안, 2026-11-25)
+     쓰는 곳: D-U-N-S 신청 · 구글 플레이 조직 계정 "웹사이트" · 손님 안내
+     도메인을 사면 이 폴더(index.html + privacy.html)를 그대로 올리면 됨 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해원스크린골프 · HAEWON SCREEN GOLF</title>
+<meta name="description" content="경기도 시흥시 배곧동 스크린골프 · 골프 연습장. 스크린 방 6개, 연습 타석 7개.">
+<style>
+:root{--g1:#0D4637;--g:#12573F;--gs:#E7F0EC;--y:#FFC845;--ink:#17201D;--ink2:#38433F;--sub:#6B7671;--line:#E6E9E8;--bg:#F4F5F4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.6;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:var(--y);font-style:normal;font-size:17px}
+nav a{margin-left:20px;text-decoration:none;font-weight:600;color:var(--ink2);font-size:15px}
+nav a:hover{color:var(--g)}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g) 60%,#1d7558);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,69,.22),transparent 70%)}
+.hero small{display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.hero h1{font-size:46px;line-height:1.2;margin:18px 0 14px;letter-spacing:-.04em}
+.hero h1 b{color:var(--y)}
+.hero p{font-size:18px;opacity:.9;margin:0 0 30px;max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.o{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+section{padding:72px 0}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.03em}
+.lead{color:var(--sub);margin:0 0 32px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--bg);border-radius:20px;padding:26px 24px}
+.card .ic{font-size:30px}
+.card h3{margin:12px 0 6px;font-size:20px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.num{font-size:40px;font-weight:800;color:var(--g);letter-spacing:-.03em}
+.alt{background:var(--gs)}
+.info{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.list{background:#fff;border-radius:20px;padding:8px 24px}
+.row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{width:86px;flex:none;color:var(--sub);font-weight:600}
+.map{border-radius:20px;overflow:hidden;background:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px}
+.map .pin{font-size:46px}
+.map a.btn{height:46px;font-size:15px;background:var(--g);color:#fff}
+.en{border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.en h3{margin:0 0 10px;font-size:20px}
+.en p{margin:4px 0;color:var(--ink2)}
+footer{background:#17201D;color:#B6BDBA;font-size:14px;padding:36px 0 44px}
+footer b{color:#fff}
+footer a{color:#fff}
+footer .links{margin-top:14px}
+footer .links a{margin-right:16px}
+@media(max-width:760px){
+  nav{display:none}
+  .hero{padding:60px 0 68px}
+  .hero h1{font-size:31px}
+  .cards,.info{grid-template-columns:1fr}
+  section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="logo" href="#"><i>⛳</i>해원스크린골프</a>
+  <nav><a href="#about">매장 소개</a><a href="#info">이용 안내</a><a href="#come">오시는 길</a><a href="#en">English</a></nav>
+</div></header>
+
+<div class="hero"><div class="w">
+  <small>경기도 시흥시 배곧동</small>
+  <h1>스크린골프와 연습장을<br><b>한 곳에서</b></h1>
+  <p>스크린 방 6개와 연습 타석 7개. 혼자 연습할 때도, 친구들과 라운드할 때도 편하게 오세요.</p>
+  <div class="btns">
+    <a class="btn y" href="https://script.google.com/macros/s/AKfycbztbVcQCRfSmx2ebEp4oUlJvkOOguSVWX6M1rrhuzjvT0ifWBO49a9HMvCnqMXb9D4k/exec" target="_blank" rel="noopener">📅 예약하기</a>
+    <a class="btn o" href="tel:01073542820">📞 010-7354-2820</a>
+  </div>
+</div></div>
+
+<section id="about"><div class="w">
+  <h2>매장 소개</h2>
+  <p class="lead">배곧 두손지젤타워 2층에 있어요.</p>
+  <div class="cards">
+    <div class="card"><div class="num">6</div><h3>스크린골프 방</h3><p>골프존 스크린으로 라운드를 즐겨요. 붙어 있는 방은 단체로 함께 쓸 수 있어요.</p></div>
+    <div class="card"><div class="num">7</div><h3>연습 타석</h3><p>시간 이용권으로 편하게 연습해요. 이용권은 앱에서 바로 확인할 수 있어요.</p></div>
+    <div class="card"><div class="ic">📱</div><h3>앱으로 예약</h3><p>휴대폰 번호로 로그인하고 방·시간을 고르면 끝. 포인트와 이용권도 앱에서 봐요.</p></div>
+  </div>
+</div></section>
+
+<section id="info" class="alt"><div class="w info">
+  <div>
+    <h2>이용 안내</h2>
+    <p class="lead">처음 오셔도 키오스크로 쉽게 결제하고 들어갈 수 있어요.</p>
+    <div class="list">
+      <div class="row"><b>운영</b><span>매일 운영 · 밤 10시~아침 9시는 무인 운영</span></div>
+      <div class="row"><b>결제</b><span>매장 키오스크 (카드 · 계좌이체)</span></div>
+      <div class="row"><b>예약</b><span>해원스크린골프 앱 · 김캐디 · 전화</span></div>
+      <div class="row"><b>단체</b><span>방 2개를 붙여 쓰는 단체 예약은 앱의 단체 문의나 전화로 말씀해 주세요</span></div>
+      <div class="row"><b>문의</b><span><a href="tel:01073542820">010-7354-2820</a></span></div>
+    </div>
+  </div>
+  <div id="come" class="map">
+    <div class="pin">📍</div>
+    <div><b style="font-size:18px">경기도 시흥시 서울대학로278번길 70</b><br>배곧두손지젤타워 2층 A214~223호 (배곧동)</div>
+    <a class="btn" href="https://map.naver.com/p/search/%ED%95%B4%EC%9B%90%EC%8A%A4%ED%81%AC%EB%A6%B0%EA%B3%A8%ED%94%84" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+  </div>
+</div></section>
+
+<section id="en"><div class="w">
+  <div class="en">
+    <h3>HAEWON SCREEN GOLF</h3>
+    <p>Indoor screen golf (6 rooms) and golf practice range (7 bays).</p>
+    <p><b>Address</b> 70 Seouldaehak-ro 278beon-gil, 2F, Siheung-si, Gyeonggi-do 15011, Republic of Korea</p>
+    <p><b>Phone</b> +82-10-7354-2820</p>
+    <p><b>Business Registration No.</b> 718-66-00558 · <b>Representative</b> JEON MINYEONG</p>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <b>해원스크린골프</b> · 대표 전민영 외 1명 · 사업자등록번호 718-66-00558<br>
+  경기도 시흥시 서울대학로278번길 70, 배곧두손지젤타워 2층 A214~223호 · 전화 <a href="tel:01073542820">010-7354-2820</a>
+  <div class="links"><a href="privacy.html">개인정보처리방침</a><a href="privacy.html#delete">회원 탈퇴 방법</a></div>
+  <div style="margin-top:14px">© 2026 HAEWON SCREEN GOLF</div>
+</div></footer>
+
+</body>
+</html>
