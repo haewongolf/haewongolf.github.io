@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- 📱 해원 스크린골프 아이폰 홈 화면 앱 (2026-12-06 사장님 "아이폰은 웹앱부터")
+     주소: https://haewongolf.github.io/app.html
+     · 화면은 안드로이드 앱(플레이스토어 껍데기)과 같은 것 = 연습장 서버 ?raw=1&page=app (AppView.html) 글을 받아 이 주소에서 그대로 띄움
+       → 로그인(localStorage hwAppToken)이 이 주소에 저장돼 앱처럼 유지됨. 서버 화면을 고치면 여기도 바로 바뀜 (이 파일은 안 고쳐도 됨)
+     · 아이폰 사파리에서 그냥 열면 "홈 화면에 추가" 안내를 먼저 보여 줌 (홈 화면 아이콘으로 열면 바로 앱)
+     · 받은 화면 글은 이 폰에 남겨 둠(hwAppHtml) → 인터넷이 느리면 4초 뒤 남겨 둔 것으로 먼저 열기
+     · 🔔 이벤트 알림은 안드로이드 앱에만 (아이폰 웹앱 알림은 따로 만들어야 함) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해원골프</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="해원골프">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="해원스크린골프 예약 · 포인트 · 이용권">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--g:#12573F;--sky:#5AAEE0;--ink:#17201D;--sub:#6B7671;--line:#E6E9E8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-.02em;word-break:keep-all}
+#load{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#load img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+#load p{margin:0;color:var(--sub);font-size:15px}
+#load .bar{width:120px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+#load .bar i{display:block;width:40%;height:100%;background:var(--sky);border-radius:4px;animation:mv 1.1s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+#err{display:none;text-align:center;padding:0 28px}
+#err b{display:block;font-size:17px;margin-bottom:6px}
+#err button{margin-top:14px;height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:16px}
+#guide{max-width:430px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+#guide .hd{display:flex;align-items:center;gap:14px}
+#guide .hd img{width:64px;height:64px;border-radius:15px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#guide h1{font-size:22px;margin:0;line-height:1.3}
+#guide h1 small{display:block;font-size:14px;color:var(--sub);font-weight:600}
+#guide .lead{margin:20px 0 18px;font-size:16px;line-height:1.6;color:#38433F}
+#guide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#guide li{display:flex;gap:12px;align-items:center;background:#F4F5F4;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.45}
+#guide li .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+#guide li b{color:var(--g)}
+#guide .ico{display:inline-flex;vertical-align:-5px;width:24px;height:24px;border-radius:6px;background:#fff;border:1px solid var(--line);align-items:center;justify-content:center;margin:0 2px}
+#guide .kakao{display:none;margin-top:16px;background:#FFF6D6;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55}
+#guide .arrow{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:34px;color:var(--sky);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+#guide .skip{display:block;margin:22px auto 0;background:none;border:0;color:var(--sub);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div id="load">
+  <img src="apple-touch-icon.png" alt="">
+  <div class="bar"><i></i></div>
+  <p id="lmsg">해원 스크린골프를 여는 중…</p>
+  <div id="err"><b>앱 화면을 받지 못했어요</b>인터넷 연결을 확인하고 다시 눌러 주세요.<br><button type="button" id="retry">다시 열기</button></div>
+</div>
+
+<div id="guide" hidden>
+  <div class="hd"><img src="apple-touch-icon.png" alt=""><h1>해원 스크린골프<small>아이폰에 앱으로 넣기</small></h1></div>
+  <p class="lead">홈 화면에 넣어 두면 <b>앱처럼</b> 바로 열려요.<br>예약 · 포인트 · 이용권을 한 번에 봐요. (무료)</p>
+  <ol>
+    <li><span class="n">1</span><span>화면 아래 <b>공유 버튼</b> <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> 을 눌러요</span></li>
+    <li><span class="n">2</span><span>목록을 올려서 <b>[홈 화면에 추가]</b> <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> 를 눌러요</span></li>
+    <li><span class="n">3</span><span>오른쪽 위 <b>[추가]</b> 를 누르면 홈 화면에 <b>해원골프</b> 아이콘이 생겨요</span></li>
+  </ol>
+  <div class="kakao" id="kakao">💬 <b>카카오톡에서 여셨나요?</b><br>오른쪽 아래 <b>⋯</b> 또는 공유 버튼 → <b>[Safari로 열기]</b>(다른 브라우저로 열기)를 누른 뒤 위 순서대로 해 주세요. 홈 화면 추가는 <b>사파리</b>에서만 돼요.</div>
+  <button type="button" class="skip" id="skip">홈 화면에 안 넣고 그냥 쓰기</button>
+  <div class="arrow" id="arrow">⬇</div>
+</div>
+
+<script>
+// 함수 안에 넣어 둠 — 앱 화면(AppView)으로 바꿔 쓴 뒤에도 이 페이지 이름($·RAW 등)이 남아 앱 이름과 부딪히지 않게
+(function () {
+'use strict';
+const RAW = 'https://script.google.com/macros/s/AKfycbztbVcQCRfSmx2ebEp4oUlJvkOOguSVWX6M1rrhuzjvT0ifWBO49a9HMvCnqMXb9D4k/exec?raw=1&page=app';
+const CK = 'hwAppHtml', CT = 'hwAppHtmlAt';
+const UA = navigator.userAgent || '';
+const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+const INAPP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(UA);
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const $ = id => document.getElementById(id);
+
+// 받은 앱 화면 글에 홈 화면 앱 표시(아이콘·이름·전체 화면)를 끼워 넣고 이 문서를 그 화면으로 바꿈
+const HEAD_ADD = '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="해원골프">'
+  + '<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">';
+function show(html) {
+  const doc = String(html).replace(/<head[^>]*>/i, m => m + HEAD_ADD);
+  document.open(); document.write(doc); document.close();
+}
+const looksOk = t => /<html/i.test(t) && /hwAppToken/.test(t);
+function fresh(ms) {
+  const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const to = ac ? setTimeout(() => ac.abort(), ms) : 0;
+  return fetch(RAW + '&_=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ac ? ac.signal : undefined })
+    .then(r => { if (!r.ok) throw new Error('응답 ' + r.status); return r.text(); })
+    .then(t => { if (!looksOk(t)) throw new Error('앱 화면이 아니에요'); ls.set(CK, t); ls.set(CT, String(Date.now())); return t; })
+    .finally(() => clearTimeout(to));
+}
+async function start() {
+  $('guide').hidden = true; $('load').style.display = ''; $('err').style.display = 'none';
+  const cache = ls.get(CK);
+  // 새 화면을 먼저 받아 봄 (서버를 고치면 바로 반영) — 남겨 둔 화면이 있으면 4초만 기다리고 그걸로 열기
+  try { show(await fresh(cache ? 4000 : 25000)); return; }
+  catch (e) { if (cache && looksOk(cache)) { show(cache); return; } }
+  $('lmsg').style.display = 'none'; document.querySelector('#load .bar').style.display = 'none'; $('err').style.display = 'block';
+}
+$('retry').onclick = () => { $('lmsg').style.display = ''; document.querySelector('#load .bar').style.display = ''; start(); };
+$('skip').onclick = () => { try { sessionStorage.setItem('hwGuideSkip', '1'); } catch (e) {} start(); };
+
+let skipped = false; try { skipped = sessionStorage.getItem('hwGuideSkip') === '1'; } catch (e) {}
+if (IOS && !STANDALONE && !skipped && !/#web/.test(location.hash)) {
+  // 아이폰 사파리(또는 카톡 안)에서 그냥 연 것 → 홈 화면에 넣는 법 먼저
+  $('load').style.display = 'none'; $('guide').hidden = false;
+  if (INAPP) { $('kakao').style.display = 'block'; $('arrow').style.display = 'none'; }
+  fresh(25000).catch(() => {});   // 그사이 앱 화면을 미리 받아 둠 → 홈 화면 아이콘으로 처음 열 때 빠르게
+} else start();
+})();
+</script>
+</body>
+</html>
