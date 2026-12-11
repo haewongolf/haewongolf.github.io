@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- 📱 앱 QR 하나로 (2026-12-06 사장님 "QR 만들어서 앱 홍보 포스터에 붙일 수 있나") — 포스터 QR = https://haewongolf.github.io/go.html
-     안드로이드 → 플레이스토어(해원 스크린골프) · 아이폰 → app.html(홈 화면 앱, 설치 안내) · 그 밖(PC) → 홈페이지 -->
+     안드로이드 → 플레이스토어(해원 스크린골프) · 아이폰 → 앱스토어(2026-12-11 출시, 예전엔 app.html 홈 화면 앱) · 그 밖(PC) → 홈페이지 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
   var ua = navigator.userAgent || '';
   var ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
-  var to = ios ? 'app.html' : android ? 'https://play.google.com/store/apps/details?id=com.haewon.golf' : 'index.html';
+  var to = ios ? 'https://apps.apple.com/kr/app/id6844335251' : android ? 'https://play.google.com/store/apps/details?id=com.haewon.golf' : 'index.html';
   location.replace(to);
 })();
 </script>
@@ -21,6 +21,6 @@
 <body>
 <p>해원 스크린골프 앱으로 이동하는 중…</p>
 <a href="https://play.google.com/store/apps/details?id=com.haewon.golf">▶ 안드로이드 · 플레이스토어</a>
-<a href="app.html">🍎 아이폰 · 홈 화면에 추가</a>
+<a href="https://apps.apple.com/kr/app/id6844335251">🍎 아이폰 · 앱스토어</a>
 </body>
 </html>
